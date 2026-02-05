@@ -63,15 +63,21 @@ class DetailsViewModel @AssistedInject constructor(
         when (command) {
             is DetailScreenCommand.AddToFavourites -> {
                 viewModelScope.launch {
-                    addToFavoritePhotosUseCase(command.photo)
-                    val isInFavourites =
-                        getPhotoFromFavoritesUseCase(command.photo.id).id != PhotosRepositoryImpl.ID_OF_NON_EXISTED_PHOTO
+                    // Deleting non-existing photos from favourites
+                    if (command.photo.id == -1) {
+                        deleteFromFavouritePhotosUseCase(command.photo)
+                    } else {
+                        addToFavoritePhotosUseCase(command.photo)
+                        val isInFavourites =
+                            getPhotoFromFavoritesUseCase(command.photo.id).id != PhotosRepositoryImpl.ID_OF_NON_EXISTED_PHOTO
 
-                    _state.update { oldState ->
-                        oldState.copy(
-                            isInFavourites = isInFavourites
-                        )
+                        _state.update { oldState ->
+                            oldState.copy(
+                                isInFavourites = isInFavourites
+                            )
+                        }
                     }
+
                 }
             }
 

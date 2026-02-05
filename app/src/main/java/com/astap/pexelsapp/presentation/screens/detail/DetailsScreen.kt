@@ -55,6 +55,7 @@ fun DetailsScreen(
 
     Column(
         modifier = modifier
+            .background(MaterialTheme.colorScheme.background)
             .fillMaxSize()
             .padding(top = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween
@@ -136,7 +137,7 @@ fun DetailsScreen(
 
             Button(
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = if (state.isInFavourites) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
+                    containerColor = if (state.isInFavourites) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary
                 ),
                 onClick = {
                     Log.d("DetailsScreen", "Button onClick")

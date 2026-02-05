@@ -1,15 +1,19 @@
 package com.astap.pexelsapp.presentation.screens.home
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,14 +34,18 @@ import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.astap.pexelsapp.R
 import com.astap.pexelsapp.presentation.ui.FavouriteNavigationTab
 import com.astap.pexelsapp.presentation.ui.HomeNavigationTab
 import com.astap.pexelsapp.presentation.ui.PhotoCollection
@@ -55,7 +63,8 @@ fun HomeScreen(
 
 
     Column(
-        modifier = Modifier
+        modifier = modifier
+            .background(MaterialTheme.colorScheme.background)
             .fillMaxSize()
             .padding(top = 12.dp),
         verticalArrangement = Arrangement.SpaceBetween
@@ -63,7 +72,7 @@ fun HomeScreen(
         Column() {
             Searchbar(
                 modifier = Modifier
-                    .padding(top= 44.dp)
+                    .padding(top = 44.dp)
                     .padding(horizontal = 24.dp),
                 query = state.query,
                 onValueChange = {
@@ -158,35 +167,37 @@ fun HomeScreen(
             }
 
         }
+        Box(
+            modifier = Modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 24.dp)
-                .padding(bottom = 32.dp)
-                .heightIn(min = 48.dp),
-            horizontalArrangement = Arrangement.SpaceAround
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(0.5f)
+                    .height(64.dp)
+                    .padding(bottom = 20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween
 
-        )
-        {
-            HomeNavigationTab(
-                modifier = Modifier,
-                isActive = true,
-                onClick = {
-                }
             )
-            FavouriteNavigationTab(
-                modifier = Modifier,
-                isActive = false,
-                onClick = {
-                    onFavouritesClick()
-                }
-            )
+            {
+
+                HomeNavigationTab(
+                    modifier = Modifier,
+                    isActive = true,
+                    onClick = { }
+                )
+                FavouriteNavigationTab(
+                    modifier = Modifier,
+                    isActive = false,
+                    onClick = {
+                        onFavouritesClick()
+                    }
+                )
+            }
         }
-
     }
 }
-
 
 @Composable
 fun Searchbar(
@@ -231,13 +242,14 @@ fun Searchbar(
             focusedTextColor = MaterialTheme.colorScheme.onPrimary,
             unfocusedTextColor = MaterialTheme.colorScheme.onPrimary,
 
-        ),
+            ),
         leadingIcon = {
             Icon(
-                imageVector = Icons.Rounded.Search,
+                painter = painterResource(R.drawable.ic_search_icon),
                 contentDescription = "Search",
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = MaterialTheme.colorScheme.secondary
             )
+
         },
         trailingIcon = if (query.isNotEmpty()) trailingIconView else null,
         shape = RoundedCornerShape(50.dp),

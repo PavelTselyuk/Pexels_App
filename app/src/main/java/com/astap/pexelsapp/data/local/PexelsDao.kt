@@ -29,7 +29,7 @@ interface PexelsDao {
     @Query("SELECT * FROM photos WHERE isFavourite == 1")
     fun getFavoritePhotos(): Flow<List<PhotoDbModel>>
 
-    @Query("SELECT * FROM photos WHERE id == :id")
+    @Query("SELECT * FROM photos WHERE id == :id AND isFavourite == 1")
     suspend fun getPhotoById(id: Int): PhotoDbModel?
 
     @Query("DELETE FROM photos WHERE id ==:photoId")

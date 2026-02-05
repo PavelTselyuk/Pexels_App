@@ -2,10 +2,16 @@ package com.astap.pexelsapp.presentation.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
@@ -13,16 +19,20 @@ import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridS
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import com.astap.pexelsapp.R
 import com.astap.pexelsapp.domain.Photo
 
 
@@ -34,18 +44,34 @@ fun FavouriteNavigationTab(
 ) {
 
     IconToggleButton(
-        modifier = modifier.height(24.dp),
+        modifier = modifier.fillMaxHeight(),
         checked = isActive,
-        onCheckedChange = {
-            onClick()
-        },
+        onCheckedChange = { onClick() },
+        shape = RectangleShape
     ) {
+        Column(
+            modifier = Modifier.fillMaxHeight(),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Icon(
+                modifier = Modifier
+                    .width(24.dp),
+                painter = painterResource(R.drawable.ic_selector),
+                contentDescription = "Home",
 
-        Icon(
-            imageVector = if (isActive) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-            contentDescription = "Favorite Button",
-            tint = MaterialTheme.colorScheme.secondary
-        )
+                tint = if (isActive) Color.Unspecified else Color.Transparent
+            )
+
+            Icon(
+                modifier = Modifier.width(24.dp),
+                contentDescription = "Favourite",
+                painter = if (isActive) painterResource(R.drawable.ic_bookmark_icon_active)
+                else painterResource(R.drawable.ic_bookmark_icon_inactive),
+
+                tint = if (isActive) Color.Unspecified else MaterialTheme.colorScheme.tertiary
+            )
+
+        }
     }
 }
 
@@ -55,19 +81,54 @@ fun HomeNavigationTab(
     isActive: Boolean,
     onClick: () -> Unit,
 ) {
-
     IconToggleButton(
-        modifier = modifier
-            .height(24.dp),
+        modifier = modifier.fillMaxHeight(),
         checked = isActive,
         onCheckedChange = { onClick() },
+        shape = RectangleShape
     ) {
+        Column(
+            modifier = Modifier.fillMaxHeight(),
+            verticalArrangement = Arrangement.SpaceBetween
+        ) {
+            Icon(
+                modifier = Modifier
+                    .width(24.dp),
+                painter = painterResource(R.drawable.ic_selector),
+                contentDescription = "Home",
 
-        Icon(
-            imageVector = if (isActive) Icons.Filled.Home else Icons.Outlined.Home,
-            tint = MaterialTheme.colorScheme.onPrimary,
-            contentDescription = "Favorite Button",
-        )
+                tint = if (isActive) Color.Unspecified else Color.Transparent
+            )
+
+            if (isActive) {
+                Box(
+                    modifier = Modifier,
+                    contentAlignment = Alignment.BottomCenter
+                ) {
+                    Icon(
+                        modifier = Modifier.width(24.dp),
+                        painter = painterResource(R.drawable.ic_home_button_active),
+                        contentDescription = "Search",
+
+                        tint = MaterialTheme.colorScheme.secondary
+                    )
+                    Icon(
+                        modifier = Modifier.width(24.dp),
+                        painter = painterResource(R.drawable.ic_on_home_button_icon),
+                        contentDescription = "q",
+                        tint = MaterialTheme.colorScheme.background
+                    )
+                }
+            } else {
+                Icon(
+                    modifier = Modifier
+                        .height(24.dp),
+                    painter = painterResource(R.drawable.ic_home_button_inactive),
+                    contentDescription = "q",
+                    tint = MaterialTheme.colorScheme.tertiary
+                )
+            }
+        }
     }
 }
 
@@ -84,6 +145,7 @@ fun PhotoCollection(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp),
+        contentPadding = PaddingValues.Zero,
         columns = StaggeredGridCells.Fixed(2),
         state = scrollState,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
