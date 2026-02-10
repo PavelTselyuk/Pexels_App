@@ -63,7 +63,7 @@ class DetailsViewModel @AssistedInject constructor(
         when (command) {
             is DetailScreenCommand.AddToFavourites -> {
                 viewModelScope.launch {
-                    // Deleting non-existing photos from favourites
+                    // Deleting non-existing photos from favourites. Better TODO: redo it
                     if (command.photo.id == -1) {
                         deleteFromFavouritePhotosUseCase(command.photo)
                     } else {

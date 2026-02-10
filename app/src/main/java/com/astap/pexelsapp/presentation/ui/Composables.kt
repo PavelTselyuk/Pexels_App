@@ -1,5 +1,6 @@
 package com.astap.pexelsapp.presentation.ui
 
+import android.util.Log
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -157,7 +158,10 @@ fun PhotoCollection(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(200.dp)
-                        .clickable(onClick = { onClick(photo.id) }),
+                        .clickable(onClick = {
+                            Log.d("PhotoCollection", "${photo.id}")
+                            onClick(photo.id)
+                        }),
                     model = photo.src,
                     contentDescription = "Photo",
                     contentScale = ContentScale.FillWidth,
